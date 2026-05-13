@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Deep space navy background */
+    --background: 220 40% 8%;
+    --foreground: 210 100% 95%;
+
+    /* Card with glass effect */
+    --card: 220 35% 12%;
+    --card-foreground: 210 100% 95%;
+
+    --popover: 220 35% 12%;
+    --popover-foreground: 210 100% 95%;
+
+    /* Cyan neon primary */
+    --primary: 190 95% 55%;
+    --primary-foreground: 220 40% 8%;
+
+    /* Dark blue secondary */
+    --secondary: 220 30% 18%;
+    --secondary-foreground: 210 100% 95%;
+
+    /* Muted darker tones */
+    --muted: 220 25% 15%;
+    --muted-foreground: 210 20% 65%;
+
+    /* Electric accent */
+    --accent: 195 100% 50%;
+    --accent-foreground: 220 40% 8%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 210 100% 95%;
+
+    /* Glowing borders */
+    --border: 220 30% 22%;
+    --input: 220 30% 18%;
+    --ring: 190 95% 55%;
+
+    --radius: 0.75rem;
+
+    /* Glow effects */
+    --glow-primary: 190 95% 55%;
+    --glow-secondary: 270 80% 60%;
+    
+    /* Gradients */
+    --gradient-cyber: linear-gradient(135deg, hsl(220 40% 12%), hsl(220 35% 8%));
+    --gradient-neon: linear-gradient(135deg, hsl(190 95% 55%), hsl(270 80% 60%));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    background-image: 
+      linear-gradient(rgba(0, 200, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 200, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: 0 0, 0 0;
+  }
+}
+
+@layer utilities {
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  }
+
+  .glow-border {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .glass-effect {
+    background: rgba(30, 41, 59, 0.4);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(100, 200, 255, 0.2);
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--primary) / 0.6);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes slide-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-in-up {
+    animation: slide-in-up 0.6s ease-out forwards;
+  }
+}
